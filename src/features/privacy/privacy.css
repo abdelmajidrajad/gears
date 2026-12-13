@@ -1,0 +1,14 @@
+/* Print-friendly overrides for the privacy policy page.
+   The goal is a clean paper copy: no navigation chrome, no colours, and no
+   section split across two pages. */
+
+@media print {
+    /* Drop the card chrome so the policy prints as flowing text. */
+    article,
+    article * {
+        border-color: #d4d4d8;
+        box-shadow: none;
+        background: transparent;
+    }
+
+}

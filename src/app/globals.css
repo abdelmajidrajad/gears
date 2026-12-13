@@ -1,0 +1,42 @@
+@import "../../node_modules/tailwindcss";
+
+html{
+  language: "ar";
+  direction: rtl;
+  font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.emoji-font,
+[class*="-flag-"] {
+  font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "EmojiOne Color", sans-serif;
+  font-variant-emoji: emoji;
+  line-height: 1;
+}
+/* ===== Success animations ===== */
+@keyframes progressAnimation {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+.success-progress-bar {
+  animation: progressAnimation 5s linear forwards;
+  width: 0;
+}
+
+@keyframes success-fade-in {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+.animate-success {
+  animation: success-fade-in 5s ease-in-out forwards;
+}
+
+/* ===== Error animations ===== */
+@keyframes error-fade-in {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-error {
+  animation: error-fade-in 300ms ease-out;
+}

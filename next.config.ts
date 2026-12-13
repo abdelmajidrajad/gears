@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: 'export',
   images: { unoptimized: true },
-  basePath: '/gears-new-front-website',
+  basePath: '/gears',
 };
 
 export default nextConfig;

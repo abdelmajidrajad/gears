@@ -10,7 +10,7 @@ const allowedDevOrigins = process.env.NEXT_ALLOWED_DEV_ORIGINS?.split(",")
 // GitHub Pages serves this repo from https://mostafaamer-dev.github.io/gears-new-front-website/
 // so production builds need the repo name as base path. Dev stays at "/" so
 // `npm run dev` keeps working at http://localhost:3000.
-const basePath = process.env.NODE_ENV === "production" ? "/gears-new-front-website" : "";
+const basePath = process.env.NODE_ENV === "production" ? "/gears" : "";
 
 const nextConfig: NextConfig = {
   ...(allowedDevOrigins?.length ? { allowedDevOrigins } : {}),

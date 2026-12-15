@@ -1,4 +1,5 @@
 import type { FooterLink, SocialLink } from '../schema'
+import { ACADEMY_SOCIAL_CHANNELS } from '@/src/lib/academySocial'
 
 /** Internal pages rendered in the footer's pages column. */
 export const FOOTER_LINKS: FooterLink[] = [
@@ -8,9 +9,6 @@ export const FOOTER_LINKS: FooterLink[] = [
 ]
 
 /** Social media profiles rendered in the footer's social column. */
-export const SOCIAL_LINKS: SocialLink[] = [
-    { href: 'https://facebook.com', label: 'فيسبوك', icon: 'facebook' },
-    { href: 'https://instagram.com', label: 'انستغرام', icon: 'instagram' },
-    { href: 'https://x.com', label: 'إكس (تويتر)', icon: 'x' },
-    { href: 'https://youtube.com', label: 'يوتيوب', icon: 'youtube' },
-]
+export const SOCIAL_LINKS: SocialLink[] = ACADEMY_SOCIAL_CHANNELS.map(
+    ({ id, label, href }) => ({ href, label, icon: id }),
+)

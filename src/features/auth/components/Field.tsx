@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Asterisk } from 'lucide-react'
+import { Input } from '@/src/components/Input'
 
 type BaseProps = {
     id: string
@@ -36,26 +37,23 @@ export function FieldInput({
                     <Asterisk size={11} className="text-rose-500" aria-label='مطلوب' />
                 )}
             </label>
-            <div className="field-focus flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 transition">
-                {icon && <span className="shrink-0 text-slate-400">{icon}</span>}
-                <input
-                    id={id}
-                    type={type}
-                    value={value}
-                    placeholder={placeholder}
-                    onChange={(e) => onChange(e.target.value)}
-                    onBlur={onBlur}
-                    autoComplete={autoComplete}
-                    inputMode={inputMode}
-                    dir={dir}
-                    min={min}
-                    max={max}
-                    className="w-full bg-transparent py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none sm:py-2.5"
-                    required={required}
-                />
-                {trailing}
-            </div>
-            {hint && <p className="mt-1 text-[11px] leading-snug text-slate-500">{hint}</p>}
+            <Input
+                id={id}
+                type={type}
+                value={value}
+                onChange={onChange}
+                onBlur={onBlur}
+                icon={icon}
+                trailing={trailing}
+                placeholder={placeholder}
+                autoComplete={autoComplete}
+                inputMode={inputMode}
+                dir={dir}
+                min={min}
+                max={max}
+                required={required}
+            />
+            {hint && <p className="field-hint mt-1 md-typescale-label-small leading-snug text-muted">{hint}</p>}
         </div>
     )
 }
@@ -80,8 +78,8 @@ export function FieldSelect({
                     <Asterisk size={11} className="text-rose-500" aria-label='مطلوب' />
                 )}
             </label>
-            <div className="field-focus relative flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 transition">
-                {icon && <span className="shrink-0 text-slate-400">{icon}</span>}
+            <div className="field-focus relative flex items-center gap-2 rounded-md border border-divider bg-surface-card px-3 transition">
+                {icon && <span className="shrink-0 text-muted">{icon}</span>}
                 <select
                     id={id}
                     value={value}
@@ -130,9 +128,9 @@ export function FieldRadioGroup({ id, name, label, required, hint, value, onChan
                     return (
                         <label
                             key={o.value}
-                            className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-[12px] transition sm:text-[13px] ${checked
-                                ? 'border-[#1e3a5f] bg-[#eef3fb] text-[#1e3a5f]'
-                                : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'
+                            className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 md-typescale-label-medium transition sm:md-typescale-label-large ${checked
+                                ? 'border-ink bg-brand-primary/10 text-ink'
+                                : 'border-divider bg-surface-card text-secondary-gray hover:border-brand-primary'
                             }`}
                         >
                             <input

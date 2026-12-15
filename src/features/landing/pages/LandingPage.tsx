@@ -12,7 +12,6 @@ import { FloatingNavWheel } from '../components/FloatingNavWheel'
 import { MobileBottomNav } from '../components/MobileBottomNav'
 import { useAuthState } from '../hooks/useAuthState'
 import { METRICS } from '../data/metrics'
-import { PlatformMetrics } from '../schema'
 import { MetricsSection } from '../components/MetricsSection'
 import { VisionSection } from '../components/VisionSection'
 
@@ -33,7 +32,7 @@ export default function LandingPage() {
             <FloatingNavWheel />
             <Hero auth={auth}  onEnterApp={enterApp} />
             <CommendationPager />
-            <MetricsSection metrics={METRICS as PlatformMetrics} />
+            <MetricsSection metrics={METRICS} />
             <VisionSection />
             <RecentlyAdded auth={auth} onEnterApp={enterApp} />
             <ContinueLearning auth={auth} onEnterApp={enterApp} />

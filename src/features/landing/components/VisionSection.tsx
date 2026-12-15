@@ -2,49 +2,38 @@
 
 import { Target, Compass, BookOpen, Users, Award, Clock } from 'lucide-react'
 import { useReveal } from '../hooks/useReveal'
+import { ACADEMY_MISSION, ACADEMY_NAME, ACADEMY_VISION } from '@/src/lib/academy'
 
 const CARDS = [
     {
-        icon: Target,
-        title: 'رسالتنا',
-        description: 'تيسير تعلم العلوم الشرعية وفق منهج أهل السنة والجماعة، وتقديمها بجودة عالية وأساليب تعليمية حديثة تصل لكل راغب في العلم الشرعي في كل مكان.',
-        badge: 'تأصيل شرعي دقيق',
-        badgeColor: 'teal',
-    },
-    {
         icon: Compass,
-        title: 'رؤيتنا',
-        description: 'أن نكون الأكاديمية الرائدة عالمياً في نشر التعليم الشرعي الأصيل وتمكين طلاب العلم من دراسة العلوم الشرعية بإتقان واطمئنان.',
-        badge: 'ريادة عالمية',
-        badgeColor: 'slate',
+        title: 'الرُّؤيّة',
+        description: ACADEMY_VISION,
     },
     {
-        icon: BookOpen,
-        title: 'مناهج منظمة',
-        description: 'نتبع منهجية واضحة ومتسلسلة في تقديم العلوم الشرعية، من المبتدئ إلى المتقدم.',
-        badge: null,
-        badgeColor: null,
-    },
-    {
-        icon: Users,
-        title: 'نخبة من المحاضرين',
-        description: 'فريق من المحاضرين المتخصصين في العلوم الشرعية مع سنوات من الخبرة.',
-        badge: null,
-        badgeColor: null,
+        icon: Target,
+        title: 'الرسالـــة',
+        description: ACADEMY_MISSION,
     },
     {
         icon: Award,
-        title: 'إجازات معتمدة',
-        description: 'احصل على إجازة معتمدة بعد إكمال كل دورة بنجاح.',
-        badge: null,
-        badgeColor: null,
+        title: 'منهجيَّة علميَّة متكاملة',
+        description: 'منهجيَّة علميَّة متكاملة، تشمل علوم الوسائل والمقاصد.',
+    },
+    {
+        icon: BookOpen,
+        title: 'تقريب كتب التُّراث',
+        description: 'تقريب كتب التُّراث بلغة عصريَّة.',
     },
     {
         icon: Clock,
-        title: 'مرونة في التعلم',
-        description: 'تعلّم في أي وقت ومن أي مكان عبر منصتنا الإلكترونية المتطورة.',
-        badge: null,
-        badgeColor: null,
+        title: 'شروح وتشجيرات وأسئلة إثرائيَّة',
+        description: 'توفير شروح وتشجيرات وأسئلة إثرائيَّة للمادَّة العلميَّة.',
+    },
+    {
+        icon: Users,
+        title: 'بيئـة تفاعليَّة حاضنة',
+        description: 'توفير بيئة تفاعليَّة، وحاضنة لطلَّاب العلم، والشَّباب المسلم.',
     },
 ]
 
@@ -61,15 +50,12 @@ export function VisionSection() {
                 <div className="text-center mb-12">
                     <span className="inline-flex items-center gap-2 md-typescale-label-medium font-extrabold uppercase text-ink mb-4">
                         <span className="h-px w-6 bg-ink/50" />
-                        أهدافنا الاستراتيجية
+                        {ACADEMY_NAME}
                         <span className="h-px w-6 bg-ink/50" />
                     </span>
                     <h2 className="md-typescale-headline-small sm:md-typescale-headline-medium font-extrabold text-ink">
-                        رسالتنا ورؤيتنا
+                        الرُّؤيّة والرسالـــة
                     </h2>
-                    <p className="mt-3 md-typescale-body-medium text-secondary-gray">
-                        نحو تأصيل علمي راسخ ونشر نافع للعلوم الشرعية
-                    </p>
                 </div>
 
                 <div
@@ -95,15 +81,6 @@ export function VisionSection() {
                                     <p className="md-typescale-body-medium md:md-typescale-body-medium leading-5 md:leading-6 text-secondary-gray flex-1">
                                         {card.description}
                                     </p>
-                                    {card.badge && (
-                                        <span className={`mt-5 md:mt-6 inline-flex items-center gap-2 md-typescale-label-medium md:md-typescale-label-large font-extrabold px-4 md:px-5 py-2 md:py-2.5 rounded-[20em] ${
-                                            card.badgeColor === 'teal'
-                                                ? 'text-ink bg-ink/10'
-                                                : 'text-secondary-gray bg-divider/50'
-                                        }`}>
-                                            {card.badgeColor === 'teal' ? '✓' : '✦'} {card.badge}
-                                        </span>
-                                    )}
                                 </div>
                             )
                         })}
@@ -117,7 +94,7 @@ export function VisionSection() {
                                 <span className="h-px w-6 bg-ink/50" />
                             </span>
                             <h3 className="md-typescale-title-medium sm:md-typescale-headline-small font-extrabold text-ink mb-6 md:mb-8">
-                                ما الذي يميّزنا
+                                ميزَات أكاديميَّة غراس العلم
                             </h3>
                         </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">

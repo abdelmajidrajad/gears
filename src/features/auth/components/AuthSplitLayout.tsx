@@ -4,6 +4,7 @@ import Image from 'next/image'
 import React from 'react'
 import gherasLogo from '@/src/public/gheras-logo.png'
 import { NavBar } from '@/src/features/landing/components/NavBar'
+import { ACADEMY_MISSION } from '@/src/lib/academy'
 import '../animations.css'
 
 interface AuthSplitLayoutProps {
@@ -39,7 +40,7 @@ export function AuthSplitLayout({ onEnterApp, children }: AuthSplitLayoutProps) 
                             اكاديمية غراس العلم
                         </h4>
                         <p className="mt-7 max-w-md md-typescale-body-large text-white/78">
-                            نسعى لصناعة جيل من طلبة العلم المؤصّلين في مختلف العلوم الشرعية من خلال منهج علمي متكامل ورؤية شاملة تنطلق من تراث العلماء الراسخين لترتبط بواقعنا المعاصر ليبقى هذا الدين حياً نابضاً في حياة الأمة المسلمة
+                            {ACADEMY_MISSION}
                         </p>
                     </div>
 

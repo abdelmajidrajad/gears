@@ -1,5 +1,6 @@
 import { Globe, Headphones, Mail, MapPin, Clock, Send } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { ACADEMY_SOCIAL_CHANNELS } from '@/src/lib/academySocial'
 
 export type ChannelIcon = LucideIcon
 
@@ -78,32 +79,22 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     },
 ]
 
-export const SOCIAL_LINKS: SocialLink[] = [
-    {
-        id: 'telegram',
-        iconName: 'Send',
-        href: 'https://t.me/gherasal3elm',
-        label: 'تيليجرام',
-    },
-    {
-        id: 'youtube',
-        iconName: 'Video',
-        href: 'https://youtube.com/@gherasal3elm',
-        label: 'يوتيوب',
-    },
-    {
-        id: 'instagram',
-        iconName: 'Camera',
-        href: 'https://instagram.com/gherasal3elm/',
-        label: 'انستغرام',
-    },
-    {
-        id: 'facebook',
-        iconName: 'Globe2',
-        href: 'https://facebook.com/share/1EE67HCz9t/',
-        label: 'فيسبوك',
-    },
-]
+export const SOCIAL_LINKS: SocialLink[] = (
+    [
+        { id: 'telegram', iconName: 'Send' },
+        { id: 'youtube', iconName: 'Video' },
+        { id: 'instagram', iconName: 'Camera' },
+        { id: 'facebook', iconName: 'Globe2' },
+    ] as const
+).map(({ id, iconName }) => {
+    const channel = ACADEMY_SOCIAL_CHANNELS.find((c) => c.id === id)
+    return {
+        id,
+        iconName,
+        label: channel?.label ?? id,
+        href: channel?.href ?? '#',
+    }
+})
 
 export const FATAYAT_GHERAS: FatayatGheras = {
     label: 'مجتمع فتيات غراس',

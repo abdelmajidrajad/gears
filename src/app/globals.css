@@ -1,17 +1,310 @@
 @import "../../node_modules/tailwindcss";
+@import "./typescale.css";
+@import "../features/landing/animations.css";
 
-html{
-  language: "ar";
-  direction: rtl;
-  font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    /* ── Brand · Primary Blue (from gheras) — fixed in both themes ── */
+    --color-brand-primary: #6EC1E4;
+    --color-brand-hover: #5BAFDB;
+    --color-brand-indigo: #22205F;
+    /* Text-safe brand blue for links/icons on light surfaces (flips in .dark) */
+    --color-brand-text: #176E96;
+    /* ── Brand · Pink Accent (from gheras) — fixed in both themes ── */
+    --color-accent-green: #EC4899;
+    --color-accent-green-hover: #DB2777;
+    /* Accent text pink — WCAG-AA on light surfaces, flipped in .dark */
+    --color-green-leaf: #BE185D;
+    /* ── Semantic neutrals (all flip under .dark) ── */
+    --color-heading-dark: #22205F;
+    --color-ink-hover: #2A2970;
+    --color-secondary: #54595F;
+    --color-muted: #656D7A;
+    /* ── Accent / Highlights ── */
+    --color-olive: #B8BB52;
+    --color-cream: #F4F4E7;
+    --color-peach: #FFBC7D;
+    /* Fixed gold pair for gradient text / fixed-dark panel accents (Hero, Metrics) */
+    --color-accent-gold-deep: #E09F3E;
+    --color-accent-gold-bright: #F5CB5C;
+    /* Deep rose for text on fixed-white pills (Hero CTA) — 5.5:1 on white */
+    --color-accent-teal: #E11D48;
+    /* ── Surfaces ── */
+    --color-surface-page: #f7f8f4;
+    --color-surface-card: #ffffff;
+    --color-surface-card-alt: #F6F6F6;
+    --color-surface-subtle: #fbfbfc;
+    --color-divider: #DFDFDF;
+    /* Dark-only surface (light default here; flipped under .dark below) */
+    --color-surface-elevated: #17253d;
+
+    /* ── Semantic aliases (single source of truth for both themes) ──
+       Utilities: text-foreground, bg-background, text-primary (brand blue),
+       text-secondary, text-muted, bg-accent, border-border. All flip in .dark. */
+    --color-foreground: var(--color-heading-dark);
+    --color-background: var(--color-surface-page);
+    --color-primary: var(--color-brand-primary);
+    --color-accent: var(--color-accent-green);
+    --color-border: var(--color-divider);
+
+    /* ── Legacy aliases (preserved for backward compatibility) ── */
+    --color-brand: var(--color-brand-primary);
+    --color-teal: var(--color-accent-green);
+    /* teal-deep / teal-deepest are FIXED brand fills (button hovers) —
+       they must NOT follow the .dark text flip of heading-dark. */
+    --color-teal-deep: #22205F;
+    --color-teal-text: var(--color-heading-dark);
+    --color-teal-primary: var(--color-accent-green);
+    --color-teal-deepest: #22205F;
+    --color-ink: var(--color-heading-dark);
+    --color-secondary-gray: var(--color-secondary);
+    --color-text-muted: var(--color-muted);
+    --color-accent-gold: #FFBC7D;
+    --color-accent-brick: #DB2777;
+    --color-accent-soft: #FFBC7D;
+    --color-accent-emerald: #DB2777;
+    --color-accent-sage: #F9A8D4;
+
+    /* ── Type scale — DELETED in Batch 7 cleanup (2026-10-07).
+       Legacy text-* utilities were replaced by M3 role classes
+       (md-typescale-*) defined in src/app/typescale.css. ── */
+
+    /* ── Spacing — nav offset used by pages sitting under the fixed navbar (pt-nav) ── */
+    --spacing-nav: 4rem;
+
+    /* ── Elevation — M3-style soft, diffuse surface shadows.
+       Each level layers an ambient shadow with a tighter key shadow.
+       Slate-900 base at low opacity; softer + smoother than the prior
+       0.5-opacity hard shadow. ── */
+    --shadow-elevation-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 0 1px rgba(15, 23, 42, 0.04);
+    --shadow-elevation-2: 0 2px 4px rgba(15, 23, 42, 0.06), 0 6px 14px rgba(15, 23, 42, 0.06);
+    --shadow-elevation-3: 0 4px 8px rgba(15, 23, 42, 0.06), 0 16px 32px rgba(15, 23, 42, 0.08);
+    --shadow-elevation-4: 0 8px 16px rgba(15, 23, 42, 0.08), 0 24px 48px rgba(15, 23, 42, 0.10);
+
+    /* ── Legacy alias — softened to elevation-2 (was the heavy 0px 0px 10px rgba(0,0,0,0.5)).
+       Use elevation-1/2/3/4 directly for new code; shadow-card stays for transitions. ── */
+    --shadow-card: var(--shadow-elevation-2);
+}
+
+@theme inline {
+    /* M3 reference typefaces — alias to Tajawal (Arabic-only project).
+       Single-script project: brand and plain are the same family. */
+    --font-plain: var(--font-tajawal);
+    --font-brand: var(--font-tajawal);
+    /* Tailwind font-sans utility resolution. */
+    --font-sans: var(--font-tajawal), "Tajawal", "Segoe UI", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+    /* Native UI (scrollbars, form controls, <details> markers) follows the
+       active theme — required for class-based dark mode to reach native chrome. */
+    color-scheme: light;
+    --nav-h: 4rem;
+    --ring-brand: rgba(23, 110, 150, 0.35);
+    --ring-field: rgba(34, 32, 95, 0.12);
+    /* RGB-triplet variants for use in rgba() / color-mix() without arbitrary
+       hex parsing — needed by Female Mode shadow + gradient classes. */
+    --color-brand-indigo-rgb: 34, 32, 95;
+    --color-accent-green-rgb: 236, 72, 153;
+
+    /* Gradient stop tokens (female/pink defaults; flipped in .male) */
+    --grad-accent: #EC4899;
+    --grad-accent-hover: #DB2777;
+    --grad-accent-soft: #F9A8D4;
+    --grad-accent-deep: #BE185D;
+    --grad-accent-bright: #F472B6;
+    --grad-rose: #E11D48;
+    --grad-deep: #831843;
+    --grad-deep-1: #881337;
+    --grad-deep-2: #9F1239;
+    --grad-deep-3: #A41743;
+    --grad-deep-rgb: 131, 24, 67;
+    --grad-rose-rgb: 225, 29, 72;
+}
+
+/* ── Dark theme: semantic neutrals flip; brand accents stay saturated ──
+   Everything that must change with the theme is declared here — components
+   never hardcode a dark value, they consume the same token utilities. */
+.dark {
+    color-scheme: dark;
+    --color-surface-page: #09111e;
+    --color-surface-card: #111c2e;
+    --color-surface-card-alt: #0c1626;
+    --color-surface-subtle: #17253d;
+    --color-surface-elevated: #1b2c49;
+    /* Text-side flips (also flips ink / teal-text / foreground aliases) */
+    --color-heading-dark: #dce2f1;
+    --color-ink-hover: #e6ebfa;
+    --color-secondary: #b7c1d6;
+    --color-muted: #9aa7bd;
+    --color-brand-text: #7fcbea;
+    --color-green-leaf: #F9A8D4;
+    --color-divider: #2b3b55;
+    --ring-brand: rgba(127, 203, 234, 0.4);
+    --ring-field: rgba(127, 203, 234, 0.18);
+}
+
+/* ── Male (green) palette: overrides accent tokens to original green values.
+    Female/pink is the :root default — .male flips to green. ── */
+.male {
+    --color-accent-green: #61CE70;
+    --color-accent-green-hover: #61BA4B;
+    --color-green-leaf: #2F7A35;
+    --color-accent-teal: #0F766E;
+    --color-accent-brick: #61BA4B;
+    --color-accent-emerald: #61BA4B;
+    --color-accent-sage: #44928a;
+    --color-accent-green-rgb: 97, 206, 112;
+    /* Gradient stop tokens */
+    --grad-accent: #61CE70;
+    --grad-accent-hover: #61BA4B;
+    --grad-accent-soft: #44928a;
+    --grad-accent-deep: #2F7A35;
+    --grad-accent-bright: #9BD43A;
+    --grad-rose: #0F766E;
+    --grad-deep: #063b39;
+    --grad-deep-1: #053934;
+    --grad-deep-2: #07443f;
+    --grad-deep-3: #0a5249;
+    --grad-deep-rgb: 6, 59, 57;
+    --grad-rose-rgb: 15, 118, 110;
+}
+
+/* Male dark: green-leaf text flips to a lighter green for dark surfaces */
+.male.dark {
+    --color-green-leaf: #7fd968;
+}
+
+/* ── Component classes that previously hardcoded brand hexes in JS ──
+   Tokens drive the accent color so the entire UI is pink without per-component ifs. */
+
+/* CompletedCourseCard poster gradient — pink-tinted indigo */
+.completed-course-poster {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-accent-green) 42%, var(--color-brand-indigo)) 0%,
+        color-mix(in srgb, var(--color-accent-green-hover) 42%, var(--color-brand-indigo)) 100%
+    );
+}
+
+/* EnrolledCourseCard poster gradient — default brand-blue→pink */
+.enrolled-course-poster {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-primary) 42%, var(--color-brand-indigo)) 0%,
+        color-mix(in srgb, var(--color-accent-green) 42%, var(--color-brand-indigo)) 100%
+    );
+}
+
+/* AuthSplitLayout login panel — indigo→indigo→peach→pink-hover */
+.auth-split-gradient {
+    background: linear-gradient(
+        125deg,
+        var(--color-brand-indigo) 0%,
+        var(--color-brand-indigo) 38%,
+        var(--color-peach) 70%,
+        var(--color-accent-green-hover) 100%
+    );
+}
+
+/* CurrentCourseCard fallback thumbnail (when course.thumb is absent) */
+.current-course-thumb-fallback {
+    background: linear-gradient(
+        135deg,
+        var(--color-accent-green) 0%,
+        var(--color-accent-green-hover) 100%
+    );
+}
+
+/* Dock active item shadow — used in place of arbitrary shadow-[#22205F]/30 */
+.dock-item-active {
+    box-shadow:
+        0 10px 15px -3px rgba(var(--color-brand-indigo-rgb), 0.3),
+        0 4px 6px -4px rgba(var(--color-brand-indigo-rgb), 0.25);
+}
+
+html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body { margin: 0; }
+
+/* ── Selection & scrollbars — token-driven in both themes ── */
+::selection {
+    background: color-mix(in srgb, var(--color-brand-primary) 32%, transparent);
+    color: var(--color-heading-dark);
+}
+html {
+    scrollbar-color: var(--color-muted) transparent;
+    scrollbar-width: thin;
+}
+
+/* Offset anchored sections so they don't hide under the sticky nav. */
+:where(section[id], header[id], div[id]) {
+    scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 .emoji-font,
 [class*="-flag-"] {
-  font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "EmojiOne Color", sans-serif;
-  font-variant-emoji: emoji;
-  line-height: 1;
+    font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "EmojiOne Color", sans-serif;
+    font-variant-emoji: emoji;
+    line-height: 1;
 }
+
+/* ===== M3 base rules (§5.5) ===== */
+.md-emphasized { font-weight: var(--md-emphasized-weight, 500); }
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
+.md-reading { max-inline-size: 65ch; }
+
+
+
+/* Arabic-script letter-spacing nullification.
+   Arabic joins letters across gap; positive tracking breaks joins and distorts glyphs. */
+:lang(ar) {
+    --md-typescale-tracking-scale: 0;
+}
+
+/* Surface missing weights as visible gaps in testing, not fake bold. */
+:where(html) { font-synthesis: none; }
+
+/* ===== Thumbnail shimmer (playlist) ===== */
+@keyframes thumbShimmer {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+.thumbnail-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+.thumbnail-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        100deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 80%
+    );
+    animation: thumbShimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thumbnail-shimmer::after {
+        animation: none;
+    }
+}
+
 /* ===== Success animations ===== */
 @keyframes progressAnimation {
   0% { width: 0; }
@@ -39,4 +332,156 @@ html{
 }
 .animate-error {
   animation: error-fade-in 300ms ease-out;
+}
+
+/* ── Hero gradient & float shapes (canonical; shared with future ports) ── */
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+@keyframes floatShape {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%      { transform: translate3d(22px, -18px, 0) rotate(8deg); }
+}
+
+.float-shape { animation: floatShape 9s ease-in-out infinite; }
+
+.card-shadow { box-shadow: var(--shadow-card); }
+
+.field-focus:focus-within {
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 3px var(--ring-field);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .float-shape { animation: none; }
+}
+
+/* ===== Unified page-hero gradient (shared by PageHero + ProfileHero) ===== */
+.page-hero-gradient {
+    background: linear-gradient(
+        to right,
+        #1F2366 0%,
+        #2D3A9E 28%,
+        #1E88C9 58%,
+        var(--grad-accent) 82%,
+        var(--grad-accent-bright) 100%
+    );
+}
+
+/* ===== Contact form feedback animations (per design spec) ===== */
+/* Success checkmark: scale 0→1 with slight rotation, 400ms. */
+@keyframes contact-pop {
+    0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+    70%  { transform: scale(1.15) rotate(6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.contact-pop { animation: contact-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* Error panel: translateX shake, 300ms. */
+@keyframes contact-shake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(4px); }
+}
+.contact-shake { animation: contact-shake 300ms ease-in-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-pop,
+    .contact-shake {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── Navbar hero-blend: gradient overlay that blends into the hero background ── */
+/*
+ * .navbar-hero-blend — applied when the navbar is in transparent/translucent mode.
+ *   The hero gradient + backdrop-blur are applied via inline style on the element.
+ *   This CSS class controls the opacity of that overlay via --hero-blend-opacity.
+ *
+ * Stack (transparent mode):
+ *   1. (deepest) page hero background
+ *   2. .navbar-hero-blend: hero gradient overlay + backdrop-blur (opacity via var)
+ *   3. variant <header>: bg-transparent — shows the hero blend through
+ *
+ * Stack (scrolled/solid mode):
+ *   1. page content
+ *   2. .navbar-hero-blend: opacity 0 — no gradient overlay
+ *   3. variant <header>: solid bg (glass / indigo / card)
+ */
+.navbar-hero-blend {
+    /* Hero gradient overlay — matches Slide 0 deep-rose → rose → indigo diagonal */
+    background-image: linear-gradient(
+        135deg,
+        rgba(var(--grad-deep-rgb), 0.72) 0%,
+        rgba(var(--grad-rose-rgb), 0.65) 40%,
+        rgba(58, 71, 120, 0.60) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    /* Opacity driven by --hero-blend-opacity CSS var set inline by NavBar.tsx.
+       CSS default 1 (overridden to 0 in dark mode or when transparent=false inline). */
+    opacity: var(--hero-blend-opacity, 1);
+    /* Smooth transition so the blend fades gracefully on scroll */
+    transition: opacity 150ms ease;
+}
+
+/* Dark mode: the dark hero is already deep teal/indigo — suppress the blend
+   overlay (gradient + blur) only. The navbar CONTENT must stay visible, so
+   opacity is never touched here. */
+.dark .navbar-hero-blend {
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* When not in transparent mode, always hide the hero blend (explicit, no fallback needed) */
+.navbar-blend-off {
+    --hero-blend-opacity: 0 !important;
+}
+
+/* ── Navbar compact bar height ───────────────────────────── */
+.navbar-compact {
+    height: 64px;
+}
+
+/* ── Metrics section: deep gradient and bloom ─────────────────── */
+/* Deep multi-stop background — flipped by .male */
+.metrics-deep-gradient {
+    background: linear-gradient(
+        180deg,
+        var(--grad-deep-1) 0%,
+        var(--grad-deep-2) 35%,
+        var(--grad-deep-3) 65%,
+        var(--grad-deep-1) 100%
+    );
+}
+
+/* Soft accent bloom — bottom-left radial, flipped by .male */
+.metrics-bloom {
+    background: radial-gradient(
+        ellipse 65% 55% at 15% 90%,
+        rgba(var(--grad-deep-rgb), 0.28),
+        transparent 65%
+    );
+}
+
+/* ── Tracking (letter-spacing) — neutralized globally ── */
+/* Per project policy: remove all spacing between characters. All standard
+   `tracking-*` keyword utilities emit `letter-spacing: normal` so any legacy
+   class names stop producing spacing. Arbitrary-value tracking classes
+   (e.g. tracking-[0.18em]) must be removed from source files directly. */
+@layer utilities {
+    .tracking-tighter,
+    .tracking-tight,
+    .tracking-normal,
+    .tracking-wide,
+    .tracking-wider,
+    .tracking-widest {
+        letter-spacing: normal;
+    }
 }

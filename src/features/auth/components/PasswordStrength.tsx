@@ -5,7 +5,7 @@ export type { PasswordStrength }
 const SEGMENT_COUNT = 4
 
 const STRENGTH_COLORS: Record<PasswordStrength, string> = {
-    empty: 'bg-slate-200',
+    empty: 'bg-ink/10',
     veryWeak: 'bg-rose-500',
     weak: 'bg-orange-500',
     medium: 'bg-amber-400',
@@ -23,12 +23,12 @@ const STRENGTH_LABEL: Record<PasswordStrength, string> = {
 }
 
 const STRENGTH_TEXT_COLOR: Record<PasswordStrength, string> = {
-    empty: 'text-slate-400',
-    veryWeak: 'text-rose-600',
-    weak: 'text-orange-600',
-    medium: 'text-amber-600',
-    strong: 'text-lime-700',
-    veryStrong: 'text-emerald-700',
+    empty: 'text-muted',
+    veryWeak: 'text-rose-600 dark:text-rose-400',
+    weak: 'text-orange-600 dark:text-orange-400',
+    medium: 'text-amber-600 dark:text-amber-400',
+    strong: 'text-lime-700 dark:text-lime-400',
+    veryStrong: 'text-emerald-700 dark:text-emerald-400',
 }
 
 function filledSegments(strength: PasswordStrength): number {
@@ -65,18 +65,18 @@ export function PasswordStrengthMeter({ password, className = '' }: PasswordStre
                     {Array.from({ length: SEGMENT_COUNT }).map((_, i) => (
                         <span
                             key={i}
-                            className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i < filled ? STRENGTH_COLORS[strength] : 'bg-slate-200'}`}
+                            className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i < filled ? STRENGTH_COLORS[strength] : 'bg-ink/10'}`}
                         />
                     ))}
                 </div>
-                <span className={`text-[11px] font-semibold sm:text-[12px] ${STRENGTH_TEXT_COLOR[strength]}`}>
+                <span className={`md-typescale-label-small font-bold sm:md-typescale-label-medium ${STRENGTH_TEXT_COLOR[strength]}`}>
                     {STRENGTH_LABEL[strength]}
                 </span>
             </div>
 
             {password.length > 0 && (
-                <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-1 text-[11px] text-slate-600 sm:grid-cols-2">
-                    <CheckRow ok={checks.length} label="٨ أحرف على الأقل" />
+                <ul className="mt-2 grid grid-cols-1 gap-x-3 gap-y-1 md-typescale-label-small text-secondary-gray sm:grid-cols-2">
+                    <CheckRow ok={checks.length} label="8 أحرف على الأقل" />
                     <CheckRow ok={checks.lower} label="حرف صغير" />
                     <CheckRow ok={checks.upper} label="حرف كبير" />
                     <CheckRow ok={checks.digit} label="رقم" />
@@ -85,7 +85,7 @@ export function PasswordStrengthMeter({ password, className = '' }: PasswordStre
             )}
 
             {password.length > 0 && !accepted && (
-                <p className="mt-1.5 text-[11px] text-slate-500">
+                <p className="field-hint mt-1.5 md-typescale-label-small text-muted">
                     اجعلها أقوى بإضافة القواعد المفقودة.
                 </p>
             )}
@@ -95,10 +95,10 @@ export function PasswordStrengthMeter({ password, className = '' }: PasswordStre
 
 function CheckRow({ ok, label }: { ok: boolean; label: string }) {
     return (
-        <li className={`flex items-center gap-1.5 ${ok ? 'text-emerald-700' : 'text-slate-500'}`}>
+        <li className={`flex items-center gap-1.5 ${ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted'}`}>
             <span
                 aria-hidden="true"
-                className={`inline-flex h-3 w-3 items-center justify-center rounded-full ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-400'}`}
+                className={`inline-flex h-3 w-3 items-center justify-center rounded-full ${ok ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300' : 'bg-surface-card-alt text-muted'}`}
             >
                 {ok ? (
                     <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -111,7 +111,7 @@ function CheckRow({ ok, label }: { ok: boolean; label: string }) {
                     </svg>
                 )}
             </span>
-            <span>{label}</span>
+            <span className="font-bold">{label}</span>
         </li>
     )
 }

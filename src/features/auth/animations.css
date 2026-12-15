@@ -1,13 +1,3 @@
-@keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-}
-
-@keyframes floatShape {
-    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-    50% { transform: translate3d(22px, -18px, 0) rotate(8deg); }
-}
-
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -32,10 +22,6 @@
     background-size: 220% 220%;
 }
 
-.float-shape {
-    animation: floatShape 9s ease-in-out infinite;
-}
-
 .country-panel-in {
     transform: translateY(calc(-100% - 8px));
     transform-origin: bottom center;
@@ -46,8 +32,8 @@
     display: inline-block;
     width: 14px;
     height: 14px;
-    border: 2px solid rgba(30, 58, 95, 0.2);
-    border-top-color: #1e3a5f;
+    border: 2px solid color-mix(in srgb, var(--color-brand-indigo) 20%, transparent);
+    border-top-color: var(--color-brand-indigo);
     border-radius: 999px;
     animation: spin 700ms linear infinite;
     vertical-align: middle;
@@ -104,11 +90,11 @@
     padding: 0.15rem 0.55rem;
     margin-bottom: 0.25rem;
     border-radius: 999px;
-    background: rgba(30, 58, 95, 0.08);
-    color: #1e3a5f;
-    font-size: 10px;
+    background: color-mix(in srgb, var(--color-heading-dark) 8%, transparent);
+    color: var(--color-heading-dark);
+    font-size: var(--md-sys-typescale-label-small-size);
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: normal;
     text-transform: uppercase;
 }
 
@@ -118,18 +104,18 @@
     gap: 0.4rem;
     padding: 0.4rem 0.7rem;
     border-radius: 999px;
-    border: 1px solid #e2e8f0;
-    background: #fff;
-    font-size: 11px;
+    border: 1px solid var(--color-divider);
+    background: var(--color-surface-card);
+    font-size: var(--md-sys-typescale-label-small-size);
     font-weight: 600;
-    color: #1e3a5f;
+    color: var(--color-heading-dark);
     transition: background 150ms ease, border-color 150ms ease;
     flex-shrink: 0;
 }
 
 .signup-back:hover {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
+    background: var(--color-surface-subtle);
+    border-color: var(--color-muted);
 }
 
 .signup-success {
@@ -153,14 +139,9 @@
     animation: fadeIn 250ms ease-out both;
 }
 
-.field-focus:focus-within {
-    border-color: #1e3a5f;
-    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
-}
-
 .otp-box:focus {
-    border-color: #1e3a5f;
-    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
+    border-color: var(--color-heading-dark);
+    box-shadow: 0 0 0 3px var(--ring-field);
 }
 
 .otp-shell {

@@ -82,11 +82,12 @@ export function OtpInput({ length = 6, value, onChange, onComplete, autoFocus = 
     }
 
     return (
-        <div className="flex justify-center gap-2 sm:gap-2.5" dir="ltr">
+        <div className="flex justify-center gap-2 sm:gap-2.5">
             {Array.from({ length }).map((_, i) => (
                 <input
                     key={i}
                     ref={(el) => { refs.current[i] = el }}
+                    name={`otp-${i}`}
                     inputMode="numeric"
                     pattern="[0-9]*"
                     maxLength={1}
@@ -95,7 +96,7 @@ export function OtpInput({ length = 6, value, onChange, onComplete, autoFocus = 
                     onKeyDown={handleKey(i)}
                     onPaste={handlePaste}
                     aria-label={`الرقم ${i + 1}`}
-                    className="otp-box h-12 w-10 rounded-md border border-slate-300 bg-white text-center text-lg font-semibold text-slate-900 focus:outline-none sm:h-14 sm:w-12 sm:text-xl"
+                    className="otp-box h-12 w-10 rounded-md border border-divider bg-surface-card text-center md-typescale-body-large font-bold text-ink focus:outline-none sm:h-14 sm:w-12 sm:md-typescale-title-medium"
                 />
             ))}
         </div>

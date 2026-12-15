@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import Image from 'next/image'
 import { Check, ChevronDown, Search } from 'lucide-react'
 import { COUNTRIES, flagUrl, type CountryOption } from '../data/authOptions'
 
@@ -150,10 +151,10 @@ const measure = useCallback((): PanelPos | null => {
                 left: pos.left,
                 minWidth: Math.max(pos.width, 240),
             }}
-            className="country-panel-in z-50 overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-[0_18px_40px_-18px_rgba(24,50,47,0.22)]"
+            className="country-panel-in z-50 overflow-hidden rounded-2xl border border-divider bg-surface-card shadow-[0_18px_40px_-18px_rgba(24,50,47,0.22)]"
         >
-            <div className="flex items-center gap-2 border-b border-slate-100 px-3 py-2.5">
-                <Search size={13} className="shrink-0 text-slate-400" aria-hidden="true" />
+            <div className="flex items-center gap-2 border-b border-divider/60 px-3 py-2.5">
+                <Search size={13} className="shrink-0 text-muted" aria-hidden="true" />
                 <input
                     ref={searchRef}
                     type="text"
@@ -164,7 +165,7 @@ const measure = useCallback((): PanelPos | null => {
                     aria-label= 'ابحث عن دولة أو رمز…'
                     aria-controls={listboxId}
                     aria-activedescendant={filtered[highlight] ? `${listboxId}-${filtered[highlight].code}` : undefined}
-                    className="w-full bg-transparent text-[13px] text-slate-700 placeholder:text-slate-400 focus:outline-none"
+                    className="w-full bg-transparent md-typescale-label-large text-secondary-gray placeholder:text-muted focus:outline-none"
                 />
             </div>
 
@@ -176,7 +177,7 @@ const measure = useCallback((): PanelPos | null => {
                 className="max-h-64 overflow-y-auto py-1.5"
             >
                 {filtered.length === 0 ? (
-                    <li className="px-4 py-3 text-[12px] text-slate-500">لا توجد دول مطابقة لبحثك.</li>
+                    <li className="px-4 py-3 md-typescale-label-medium text-muted">لا توجد دول مطابقة لبحثك.</li>
                 ) : filtered.map((c, i) => {
                     const isSelected = c.dial === value
                     const isHighlighted = i === highlight
@@ -207,17 +208,20 @@ const measure = useCallback((): PanelPos | null => {
                 aria-expanded={open}
                 aria-controls={listboxId}
                 aria-label="رمز الدولة"
-                className="flex h-full w-full items-center gap-1.5 rounded-l-md border-e border-slate-300 bg-slate-50 px-2 text-start text-[12px] font-medium text-slate-700 transition hover:bg-slate-100 focus:outline-none focus-visible:bg-slate-100 sm:px-2.5 sm:text-[13px]"
+                className="flex h-full w-full items-center gap-1.5 rounded-s-md border-e border-divider bg-surface-subtle px-2 text-start md-typescale-label-medium font-medium text-secondary-gray transition hover:bg-surface-card-alt focus:outline-none focus-visible:bg-surface-card-alt sm:px-2.5 sm:md-typescale-label-large"
             >
-                <img
+                <Image
                     src={flagUrl(selected.flagCode)}
                     alt=""
                     aria-hidden="true"
-                    className="h-4 w-6 shrink-0 rounded-[3px] object-cover ring-1 ring-black/5"
+                    width={24}
+                    height={16}
+                    unoptimized
                     draggable={false}
+                    className="h-4 w-6 shrink-0 rounded-[3px] object-cover ring-1 ring-ink/10"
                 />
-                <span dir="ltr">{selected.dial}</span>
-                <ChevronDown size={12} className={`ms-auto shrink-0 text-slate-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                <span>{selected.dial}</span>
+                <ChevronDown size={12} className={`ms-auto shrink-0 text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
 
             {typeof document !== 'undefined' && panelNode
@@ -244,20 +248,23 @@ function CountryOptionRow({ id, country, selected, highlighted, onSelect, onHove
             aria-selected={selected}
             onMouseDown={(e) => { e.preventDefault(); onSelect() }}
             onMouseEnter={onHover}
-            className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 text-[13px] transition-colors ${
-                highlighted ? 'bg-slate-100' : 'bg-white'
-            } ${selected ? 'text-[#1e3a5f]' : 'text-slate-700'}`}
+            className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 md-typescale-label-large transition-colors ${
+                highlighted ? 'bg-surface-card-alt' : 'bg-surface-card'
+            } ${selected ? 'text-ink' : 'text-secondary-gray'}`}
         >
-            <img
+            <Image
                 src={flagUrl(country.flagCode)}
                 alt=""
                 aria-hidden="true"
-                className="h-[18px] w-7 shrink-0 rounded-[3px] object-cover ring-1 ring-black/5"
+                width={28}
+                height={18}
+                unoptimized
                 draggable={false}
+                className="h-[18px] w-7 shrink-0 rounded-[3px] object-cover ring-1 ring-ink/10"
             />
             <span className="flex-1 truncate font-medium">{country.nameAr}</span>
-            <span dir="ltr" className="shrink-0 font-mono text-[12px] text-slate-500">{country.dial}</span>
-            {selected && <Check size={14} className="shrink-0 text-[#1e3a5f]" aria-hidden="true" />}
+            <span className="shrink-0 font-mono md-typescale-label-medium text-muted">{country.dial}</span>
+            {selected && <Check size={14} className="shrink-0 text-ink" aria-hidden="true" />}
         </li>
     )
 }

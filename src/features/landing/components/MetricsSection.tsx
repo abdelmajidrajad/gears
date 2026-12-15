@@ -2,40 +2,55 @@
 
 import { useReveal } from '../hooks/useReveal'
 import { CountUp } from './CountUp'
+import type { PlatformMetrics } from '../schema'
 
-type StatKey = 'totalCourses' | 'totalStudents' | 'totalInstructors'
+type StatKey = keyof PlatformMetrics
 
 const STATS: {
     key: StatKey
-    value: number
+    prefix: '+' | ''
     label: string
+    caption: string
     icon: React.ReactNode
 }[] = [
     {
-        key: 'totalCourses',
-        value: 73,
-        label: 'دورة تعليمية',
-        icon: <BookIcon />,
-    },
-    {
-        key: 'totalStudents',
-        value: 12480,
-        label: 'طالبًا',
+        key: 'students',
+        prefix: '+',
+        label: 'طالب',
+        caption: 'مستفيد من برامج الأكاديمية.',
         icon: <StudentsIcon />,
     },
     {
-        key: 'totalInstructors',
-        value: 47,
-        label: 'محاضرًا',
-        icon: <ScholarIcon />,
+        key: 'annotatedWorks',
+        prefix: '+',
+        label: 'مصنّف',
+        caption: 'من كتب التراث شرح أو علّق عليه.',
+        icon: <BookIcon />,
+    },
+    {
+        key: 'lectures',
+        prefix: '',
+        label: 'محاضرة',
+        caption: 'صوّرت وأُثبتت في العلوم الشرعية المتخصصة.',
+        icon: <VideoIcon />,
+    },
+    {
+        key: 'countries',
+        prefix: '+',
+        label: 'دولة',
+        caption: 'وأكثر استفدها من قِبل البرامج.',
+        icon: <MapIcon />,
+    },
+    {
+        key: 'followersInThousands',
+        prefix: '+',
+        label: 'ألف',
+        caption: 'متابع لمواقع التواصل الاجتماعي.',
+        icon: <FollowersIcon />,
     },
 ]
 
-export function MetricsSection({
-    
-}: {
-    metrics: { totalCourses: number; totalStudents: number; totalInstructors: number }
-}) {
+export function MetricsSection({ metrics }: { metrics: PlatformMetrics }) {
     const { ref, revealed } = useReveal<HTMLDivElement>()
 
     return (
@@ -129,20 +144,13 @@ export function MetricsSection({
 
                 {/* Heading */}
                 <h2 className="reveal-item mt-6 max-w-3xl text-balance font-extrabold leading-9 text-cream md-typescale-headline-large sm:md-typescale-display-small lg:md-typescale-display-medium">
-                    مجتمعٌ يتعلّم وينمو معًا
+                    الإحصائيّات الإعلاميّة لأكاديميّة غراس العلم
                 </h2>
-
-                {/* Supporting sentence */}
-                <p className="reveal-item mt-5 max-w-2xl text-pretty md-typescale-title-medium leading-6 text-cream/65 sm:md-typescale-title-large lg:md-typescale-headline-small">
-                    آلاف الطلاب يواصلون رحلتهم في طلب العلم عبر دورات
-                    <br className="hidden sm:block" />
-                    يقدمها نخبة من المحاضرين.
-                </p>
 
                 {/* Divider — small gold ornament */}
                 <div
                     aria-hidden="true"
-                    className="reveal-item mt-12 flex items-center justify-center gap-2"
+                    className="reveal-item mt-10 flex items-center justify-center gap-2"
                 >
                     <span className="h-px w-10 bg-accent-gold-deep/30" />
                     <span className="h-1 w-1 rotate-45 bg-accent-gold-deep/60" />
@@ -150,13 +158,11 @@ export function MetricsSection({
                 </div>
 
                 {/* Stats row */}
-                <div className="reveal-item mt-10 grid w-full max-w-5xl grid-cols-1 gap-8 md:mt-12 md:grid-cols-3 md:gap-0 lg:mt-14">
-                    {STATS.map((stat, index) => (
+                <div className="reveal-item mt-10 grid w-full max-w-6xl grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 lg:mt-12 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-white/10">
+                    {STATS.map(stat => (
                         <div
                             key={stat.key}
-                            className={`flex flex-col items-center justify-center px-6 py-8 md:py-6 lg:py-8 ${
-                                index === 1 ? 'border-y border-white/10 md:border-x md:border-y-0' : ''
-                            }`}
+                            className="flex flex-col items-center justify-center px-3 py-8 md:px-6 md:py-6"
                         >
                             {/* Icon */}
                             <div className="mb-4 text-accent-gold-deep/80 transition-colors duration-500">
@@ -165,18 +171,25 @@ export function MetricsSection({
 
                             {/* Number */}
                             <div
-                                className="font-extrabold text-cream tabular-nums leading-none md-typescale-display-small md:md-typescale-display-medium lg:md-typescale-display-large"
+                                dir="ltr"
+                                className="font-extrabold text-cream tabular-nums leading-none md-typescale-title-large md:md-typescale-display-small"
                                 style={{
                                     fontFeatureSettings: '"lnum", "tnum"',
                                 }}
                             >
-                                <CountUp value={stat.value} />
+                                {stat.prefix}
+                                <CountUp value={metrics[stat.key]} />
                             </div>
 
                             {/* Label */}
                             <div className="mt-4 md-typescale-title-small font-extrabold uppercase text-cream/65 sm:md-typescale-title-medium">
                                 {stat.label}
                             </div>
+
+                            {/* Caption */}
+                            <p className="mt-2 max-w-48 text-pretty md-typescale-label-medium leading-6 text-cream/45">
+                                {stat.caption}
+                            </p>
 
                             {/* Small gold underline accent */}
                             <div
@@ -253,7 +266,32 @@ function StudentsIcon() {
     )
 }
 
-function ScholarIcon() {
+function VideoIcon() {
+    return (
+        <svg
+            width="30"
+            height="28"
+            viewBox="0 0 30 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            {/* Screen */}
+            <rect x="3" y="5" width="24" height="18" rx="2.5" />
+            {/* Play triangle */}
+            <path d="M13 11.5 L19 14 L13 16.5 Z" />
+            {/* Stand */}
+            <path d="M11 26 H19" />
+            <path d="M15 23 V26" />
+        </svg>
+    )
+}
+
+function MapIcon() {
     return (
         <svg
             width="28"
@@ -267,15 +305,35 @@ function ScholarIcon() {
             strokeLinejoin="round"
             aria-hidden="true"
         >
-            {/* Certificate / document */}
-            <path d="M6 3.5h13l4 4v15c0 .83-.67 1.5-1.5 1.5h-15.5C5.67 24 5 23.33 5 22.5v-18C5 3.67 5.67 3 6.5 3.5Z" />
-            <path d="M19 3.5V8h4" />
-            {/* Decorative pen/quill mark */}
-            <path d="M10 13.5l5-3 5 3M10 17.5h10" />
-            <path d="M10 20.5h7" />
-            {/* Small gold seal */}
-            <circle cx="20" cy="20" r="2.4" />
-            <path d="M20 18.4v3.2M18.4 20h3.2" />
+            {/* Pin body */}
+            <path d="M14 25c4-4.5 6-7.6 6-10a6 6 0 1 0-12 0c0 2.4 2 5.5 6 10Z" />
+            {/* Pin hole */}
+            <circle cx="14" cy="15" r="2.2" />
+            {/* Base line */}
+            <path d="M8 25h12" />
+        </svg>
+    )
+}
+
+function FollowersIcon() {
+    return (
+        <svg
+            width="30"
+            height="28"
+            viewBox="0 0 30 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            {/* Person */}
+            <circle cx="11" cy="8" r="3.2" />
+            <path d="M5.5 20c0-3 2.46-5.5 5.5-5.5s5.5 2.5 5.5 5.5" />
+            {/* Heart */}
+            <path d="M22.5 21.5c-1.9-1.4-3.5-2.6-3.5-4.3a1.9 1.9 0 0 1 3.5-1 1.9 1.9 0 0 1 3.5 1c0 1.7-1.6 2.9-3.5 4.3Z" />
         </svg>
     )
 }

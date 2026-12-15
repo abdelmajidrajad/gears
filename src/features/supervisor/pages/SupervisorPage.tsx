@@ -7,6 +7,7 @@ import { ArrowLeft, BadgeCheck, BookMarked, Compass, GraduationCap, Quote, Scrol
 import { NavBar } from '@/src/features/landing/components/NavBar'
 import { useAuthState } from '@/src/features/landing/hooks/useAuthState'
 import { useReveal } from '@/src/features/landing/hooks/useReveal'
+import { SUPERVISOR_BIRTH_PERIOD } from '@/src/lib/academy'
 import shuyukhMulazama from '@/src/public/supervisor/shuyukh-mulazama.png'
 import shuyukhGhayrMulazama from '@/src/public/supervisor/shuyukh-ghayr-mulazama.png'
 import shuruhCatalog from '@/src/public/supervisor/shuruh-catalog.png'
@@ -24,7 +25,7 @@ type Chapter = {
 const CHAPTERS: Chapter[] = [
     {
         numeral: '01',
-        period: '1411هـ — 1991م',
+        period: SUPERVISOR_BIRTH_PERIOD,
         title: 'مرحلة الصغر',
         body: 'مواليد عمّان، أتمّ حفظ كتاب الله في التاسعة من عمره على يد والده، ثم شرع في حفظ المصنفات العلمية واستشرحها على ثلّة من طلبة العلم المتقدّمين، فحفظ: ألفية ابن مالك، وبلوغ المرام، وعمدة الأحكام، والعقيدة الطحاويّة، وسلّم الوصول، والغاية والتقريب، ومتوناً مختصرة في النحو ومصطلح الحديث والتجويد، وأُسند في روايتي حفص وشعبة عن عاصم من طريق الشاطبية.',
     },

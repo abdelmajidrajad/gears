@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { ArrowLeft, Sparkles } from 'lucide-react'
 import { Button } from '@/src/components/Button'
 import type {StaticImageData} from 'next/image'
@@ -25,6 +26,7 @@ type Slide = {
     titleLine: string
     body: string
     cta: string
+    ctaHref: string
     horizonColor: string
     waveColor: string
     crestColor: string
@@ -39,44 +41,48 @@ type SlideColors = {
 
 const SLIDES: Slide[] = [
     {
-        eyebrow: 'منصة الطالب الحديث',
-        title: 'تعلّم، وانمُ، وانطلق',
-        titleLine: 'مع نخبة من المحاضرين',
-        body: 'دورات مجانية بالكامل، يقودها نخبة من المحاضرين على منهجية واضحة ومسارات منظمة. انضم إلى مجتمع طلابي نشط وابدأ رحلتك العلمية اليوم.',
-        cta: 'انضم كشريك',
+        eyebrow: 'برنـامــج وتــــزوَّدوا',
+        title: 'خمســـة مواســـم رمضانيَّـــة ماضية',
+        titleLine: 'شَهر رمضان المبارك',
+        body: 'مجموعة من اللِّقاءات والأنشطة تعقد خلال شهر رمضان المبارك للتَّركيز على القضايا القرآنيَّة والإيمانيَّة من خلال طرح يتَّسم بالتَّنوُّع والشُّمول والجمال والفائدة. وقـــد أُطلـــق واستمرَّ لمـــدَّة خمســـة مواســـم رمضانيَّـــة ماضية.',
+        cta: 'برنامج وتزوَّدوا',
+        ctaHref: '/programs/watazawadoo',
         horizonColor: '#831843',
         waveColor: '#E11D48',
         crestColor: '#3a4778',
         image: watazowadoImg,
     },
     {
-        eyebrow: 'البرامج المميزة',
-        title: 'تعلّم أينما كنت',
-        titleLine: 'بأيّ جهاز، في أيّ وقت',
-        body: 'كل الدورات متاحة عبر الإنترنت بحرية كاملة. تعلّم من المنزل أو من مكتبة الجامعة أو عبر الهاتف — كل ما تحتاجه هو الرغبة في التعلم.',
-        cta: 'استكشف الدورات',
+        eyebrow: 'مجتمـع فتيات غراس',
+        title: 'قرابة 20 ألف أخت',
+        titleLine: 'مِن مختلف دول العالم',
+        body: 'بيئـــة آمنـــة للمرأة المســـلمة تســـعى للرُّقيِّ بها فكـــرًا ونفسًـــا وصلاحًا من خـــلال برامج وأنشـــطة متعـــدِّدة علميَّة وتربويَّـــة وترفيهيَّـــة. عُقـــدت العديد مـــن البرامـــج والـــدَّورات والمحاضرات الوجاهيَّـــة وعـــن بعد مـــع متخصِّصيـــن ومتخصِّصات في عـــدَّة مجــالات شـرعيَّة وحياتيَّة.',
+        cta: 'مجتمع فتيات غراس',
+        ctaHref: '/programs/ghiras-girls',
         horizonColor: '#E11D48',
         waveColor: '#BE185D',
         crestColor: '#F9A8D4',
         image: jama3atImg,
     },
     {
-        eyebrow: 'مجتمع نشط',
-        title: 'انضم إلى مجتمع',
-        titleLine: 'طلابي متعاون ومتفاعل',
-        body: 'تفاعل مع زملائك والمحاضرين عبر حلقات نقاش أسبوعية، وشارك أسئلتك، واستفد من خبرات الآخرين.',
-        cta: 'انضم للمجتمع',
+        eyebrow: 'برنــامــج هــــمم',
+        title: 'مدَّة 10 أيَّام',
+        titleLine: 'بالسَّند المتَّصل إلى المصنِّف',
+        body: 'برنامج موسميٌّ مكثَّف لمدَّة 10 أيَّام، يُعقَد في جرد كتب السُّنَّة النَّبويَّة والتَّعليق عليها والإسناد بها. وقـــد عُقـــدت ثـــــــثلاث مواســـــــم مـــن هـــذا البرنامــج، وقـــد أُجيز قرابة 1500 طالب وطالبة بالسَّند المتَّصل إلى المصنِّف في كلِّ موسم من مواسمه.',
+        cta: 'مواسم همم',
+        ctaHref: '/programs/himam',
         horizonColor: '#1e3a5f',
         waveColor: '#3a4778',
         crestColor: '#E11D48',
         image: himmImg,
     },
     {
-        eyebrow: 'إجازات معتمدة',
-        title: 'احصل على إجازة',
-        titleLine: 'بعد إكمال كل دورة',
-        body: 'احصل على إجازة معتمدة بعد إكمال كل دورة بنجاح. وثّق تقدمك وأضف إنجازاتك لمسيرتك العلمية.',
-        cta: 'تعرّف على الإجازات',
+        eyebrow: 'برنامج مدارج العلم',
+        title: 'قرابة 10 مصنَّفات',
+        titleLine: 'بين كتاب ومتن في كلِّ موسم',
+        body: 'برنامج موسميٌّ مكثَّف لمدَّة 10 أيَّام، يقف الطَّالب فيه على مجموعة من المصنَّفات الشَّرعيَّة في أبواب متعدِّدة ويجاز فيها بالسَّند المتَّصل إلى مصنِّفي معظم هذه الكتب.',
+        cta: 'مواسم مدارج العلم',
+        ctaHref: '/programs/madarij-ilm',
         horizonColor: '#15294a',
         waveColor: '#E11D48',
         crestColor: '#e09f3e',
@@ -230,12 +236,12 @@ export function Hero({ auth, onEnterApp }: HeroProps) {
                             >
                                 {primaryCta}
                             </Button>
-                            <a
-                                href="#popular"
+                            <Link
+                                href={slide.ctaHref}
                                 className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2 md-typescale-body-medium font-extrabold text-white backdrop-blur transition hover:bg-white/20 sm:md-typescale-body-large"
                             >
                                 {slide.cta}
-                            </a>
+                            </Link>
                         </div>
                     </div>
 

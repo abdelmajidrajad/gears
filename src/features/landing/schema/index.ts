@@ -1,3 +1,5 @@
+import type { AcademySocialId } from '@/src/lib/academySocial'
+
 export type CourseStatus =
     | 'upcoming'   // يبدأ قريباً
     | 'open'       // مفتوحة الآن
@@ -65,10 +67,11 @@ export interface Testimonial {
 }
 
 export interface PlatformMetrics {
-    totalCourses: number
-    totalStudents: number
-    totalInstructors: number
-    totalCountries: number
+    students: number
+    annotatedWorks: number
+    lectures: number
+    countries: number
+    followersInThousands: number
 }
 
 export interface ContinueLearningItem {
@@ -84,7 +87,7 @@ export interface FooterLink {
     label: string
 }
 
-export type SocialIcon = 'facebook' | 'instagram' | 'x' | 'youtube'
+export type SocialIcon = AcademySocialId
 
 export interface SocialLink {
     href: string

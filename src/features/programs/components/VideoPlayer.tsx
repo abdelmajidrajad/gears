@@ -15,9 +15,9 @@ import {
     defaultLayoutIcons,
 } from '@vidstack/react/player/layouts/default'
 // Vidstack 1.x style paths (installed as @vidstack/react@next / vidstack@next).
-import '@vidstack/react/player/styles/base.css'
-import '@vidstack/react/player/styles/default/theme.css'
-import '@vidstack/react/player/styles/default/layouts/video.css'
+import 'vidstack/player/styles/base.css'
+import 'vidstack/player/styles/default/theme.css'
+import 'vidstack/player/styles/default/layouts/video.css'
 import { formatDuration } from '../data/lookup'
 import type { Lesson } from '../types'
 

@@ -31,14 +31,14 @@ export function PhoneInput({
 
     return (
         <div>
-            <label htmlFor={id} className="mb-1.5 block text-[12px] font-medium text-slate-700 sm:text-[13px]">
+            <label htmlFor={id} className="mb-1.5 block md-typescale-label-medium font-bold! text-secondary-gray sm:md-typescale-label-large">
                 {label}
                 {required ? <span className="ms-1 text-rose-500" aria-hidden="true">*</span> : null}
             </label>
 
             <div
                 ref={fieldRef}
-                className="field-focus flex items-stretch rounded-md border border-slate-300 bg-white transition"
+                className="field-focus flex items-stretch rounded-md border border-divider bg-surface-card transition"
             >
                 <div className="w-29 shrink-0 sm:w-31">
                     <CountrySelect
@@ -49,27 +49,26 @@ export function PhoneInput({
                 </div>
 
                 <div className="flex flex-1 items-center gap-2 px-2.5">
-                    <Phone size={15} className="shrink-0 text-slate-400" aria-hidden="true" />
+                    <Phone size={15} className="shrink-0 text-muted" aria-hidden="true" />
                     <input
                         id={id}
                         type="tel"
                         inputMode="numeric"
-                        dir="ltr"
                         value={value}
                         onChange={(e) => handleChange(e.target.value)}
                         autoComplete="tel-national"
                         aria-invalid={errorText ? true : undefined}
                         placeholder={placeholder ?? 'رقم الهاتف'}
-                        className="w-full min-w-0 bg-transparent py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none sm:py-2.5"
+                        className="w-full min-w-0 bg-transparent py-2 md-typescale-body-medium text-ink placeholder:text-muted focus:outline-none sm:py-2.5"
                         required={required}
                     />
                 </div>
             </div>
 
             {errorText ? (
-                <p className="mt-1 text-[11px] text-rose-600" role="alert">{errorText}</p>
+                <p className="mt-1 field-error font-bold! md-typescale-label-small text-rose-600" role="alert">{errorText}</p>
             ) : hint ? (
-                <p className="mt-1 text-[11px] text-slate-500">{hint}</p>
+                <p className="field-hint mt-1 md-typescale-label-small text-muted">{hint}</p>
             ) : null}
         </div>
     )

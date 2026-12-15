@@ -104,19 +104,11 @@ export function getAllUsers(): User[] {
     return seedUsersFromMocks()
 }
 
-export function findMockUser(identifier: string, password: string, method: LoginMethod): User | null {
+export function findMockUser(identifier: string, password: string,method:LoginMethod): User | null {
     const normalized = identifier.trim().toLowerCase();
-    const normalizedPhone = identifier.replace(/\D/g, '');
-    const normalizedTelegram = identifier.replace(/^@/, '').trim().toLowerCase();
     return getAllUsers().find((u) => {
         let match = false;
-        if (method === 'email') {
-            match = u.email.toLowerCase() === normalized;
-        } else if (method === 'phone') {
-            match = (u.phone ?? '').replace(/\D/g, '') === normalizedPhone;
-        } else if (method === 'telegram') {
-            match = (u.telegramName ?? '').replace(/^@/, '').trim().toLowerCase() === normalizedTelegram;
-        }
+        if (method === 'email') match = u.email.toLowerCase() === normalized;
         return match && u.password === password;
     }) ?? null
 }

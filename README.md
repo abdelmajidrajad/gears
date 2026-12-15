@@ -12,7 +12,6 @@
 
 ## 🚀 Key Features
 
-
 ### 🔐 Advanced Authentication System
 - **Flexible login** with 3 methods: Email, Phone, or Telegram
 - **Account registration** with instant OTP verification
@@ -31,7 +30,7 @@
 - **Full Arabic support** (RTL)
 - **Light/Dark modes** (in development)
 - **Unified component library** (UI Kit)
-- **Cairo font** for Arabic & English
+- **Tajawal font** for Arabic & English
 
 ---
 
@@ -190,7 +189,7 @@ The project follows a unified design system documented in `THEME.md`:
 | Emerald | `#15825f` | Submit button gradient |
 
 ### Fonts
-- **Primary font:** Cairo (Arabic & English support)
+- **Primary font:** Tajawal (Arabic & English support)
 - **Fallback:** Segoe UI, system-ui
 
 ---

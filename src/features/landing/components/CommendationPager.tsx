@@ -2,8 +2,15 @@
 
 import { useState } from 'react'
 import Image, { type StaticImageData } from 'next/image'
+import Link from 'next/link'
 import gherasLogo from '@/src/public/gheras-logo.png'
-import ibrahimAlTaweel from '@/src/public/ibrahimAlTaweel.png'
+import {
+    ACADEMY_NAME,
+    ACADEMY_TAGLINE,
+    SUPERVISOR_NAME,
+    SUPERVISOR_SUMMARY,
+} from '@/src/lib/academy'
+import ibrahimAlTaweel from '@/src/public/ibrahimAlTaweel.webp'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 type Badge = { text: string; tone: 'navy' | 'green' }
@@ -12,7 +19,8 @@ type Slide = {
     id: string
     image: { src: StaticImageData; alt: string; contain?: boolean }
     badges: readonly Badge[]
-    quote: string
+    body: string
+    quoted: boolean
     cta: { label: string; href: string }
 }
 
@@ -21,22 +29,24 @@ const SLIDES: readonly Slide[] = [
         id: 'academy',
         image: { src: gherasLogo, alt: 'أكاديمية غراس العلم', contain: true },
         badges: [
-            { text: 'أكاديمية غراس العلم', tone: 'green' },
-            { text: 'رسالتنا في غراس العلم', tone: 'green' },
+            { text: ACADEMY_NAME, tone: 'green' },
+            { text: ACADEMY_TAGLINE, tone: 'green' },
         ],
-        quote: 'في أكاديمية غراس العلم نؤمن أن العلم الشرعي منهاج حياة، نُقرّبه للطالب بجمعٍ بين أصالة التأصيل ودقة المنهج وسهولة الوصول، سائلين المولى أن يجعل ما يُغرَس هنا شجرةً نافعة تُظلّ صاحبها وتُضيء طريقه.',
-        cta: { label: 'اكتشف الأكاديمية', href: '#' },
+        body: 'وما هذا المشروع إلَّا لبنة نضعها في بناء هذه الأمَّة، مع اعترافنا بقلَّة البضاعة وعظم الأمانة، لكنَّنا نطمع من ربِّنا الكريم أن يبارك فيها، وأن يتولَّاها بحفظه وتوفيقه وتسديده، فهو المؤمَّل في الآخرة والأولى.',
+        quoted: true,
+        cta: { label: 'اكتشف الأكاديمية', href: '/about-us' },
     },
     {
         id: 'sheikh',
         image: { src: ibrahimAlTaweel, alt: 'فضيلة الشيخ د. إبراهيم رفيق الطويل' },
         badges: [
-            { text: 'فضيلة الشيخ د. إبراهيم رفيق الطويل', tone: 'navy' },
+            { text: SUPERVISOR_NAME, tone: 'navy' },
             { text: 'دكتوراه في الفقه وأصوله', tone: 'navy' },
-            { text: 'المشرف العام لأكاديمية غراس العلم', tone: 'green' },
+            { text: 'المشرف العام على أكاديميَّة غراس العلم', tone: 'green' },
         ],
-        quote: 'إن تسديد الخطى في طلب العلم الشرعي يقوم على الجمع بين التأصيل العلمي المنهجي المتقن والأخذ بعصرنة الوسائل والتقنيات. يسعدني الإشراف على مسيرة أكاديمية غراس العلم لتكون منارة تجمع بين أصالة المنهج وسهولة الوصول لكل طالب علم جاد حول العالم.',
-        cta: { label: 'اقرأ المزيد', href: '#' },
+        body: SUPERVISOR_SUMMARY,
+        quoted: false,
+        cta: { label: 'اقرأ المزيد', href: '/about-us' },
     },
 ]
 
@@ -104,24 +114,30 @@ function CommendationCard({ slide }: { slide: Slide }) {
                             ))}
                         </div>
 
-                        <blockquote className="mt-7 text-lg font-semibold leading-9 text-slate-800 sm:text-xl sm:leading-10 lg:text-[1.7rem] lg:leading-[2.05]">
-                            <span
-                                aria-hidden="true"
-                                className="me-1 font-serif text-3xl leading-none text-[#48a942]/70 lg:text-4xl"
-                            >
-                                &ldquo;
-                            </span>
-                            {slide.quote}
-                            <span
-                                aria-hidden="true"
-                                className="ms-1 font-serif text-3xl leading-none text-[#48a942]/70 lg:text-4xl"
-                            >
-                                &rdquo;
-                            </span>
-                        </blockquote>
+                        {slide.quoted ? (
+                            <blockquote className="mt-7 text-lg font-semibold leading-9 text-slate-800 sm:text-xl sm:leading-10 lg:text-[1.7rem] lg:leading-[2.05]">
+                                <span
+                                    aria-hidden="true"
+                                    className="me-1 font-serif text-3xl leading-none text-[#48a942]/70 lg:text-4xl"
+                                >
+                                    &ldquo;
+                                </span>
+                                {slide.body}
+                                <span
+                                    aria-hidden="true"
+                                    className="ms-1 font-serif text-3xl leading-none text-[#48a942]/70 lg:text-4xl"
+                                >
+                                    &rdquo;
+                                </span>
+                            </blockquote>
+                        ) : (
+                            <p className="mt-7 text-lg font-semibold leading-9 text-slate-800 sm:text-xl sm:leading-10 lg:text-[1.7rem] lg:leading-[2.05]">
+                                {slide.body}
+                            </p>
+                        )}
 
                         <div className="mt-8 flex justify-center md:justify-start">
-                            <a
+                            <Link
                                 href={slide.cta.href}
                                 className="inline-flex items-center gap-2.5 rounded-2xl bg-[#48a942] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#48a942]/30 transition hover:bg-[#3d9138] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#48a942]/40"
                             >
@@ -139,7 +155,7 @@ function CommendationCard({ slide }: { slide: Slide }) {
                                 >
                                     <path d="M19 12H5M12 19l-7-7 7-7" />
                                 </svg>
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -154,14 +170,14 @@ export function CommendationPager() {
 
     return (
         <section
-            aria-roledescription="توصيات"
-            aria-label="توصيات ومرئيات"
+            aria-roledescription="مقتطفات"
+            aria-label="مقتطفات من الملف التّعريفيّ"
             className="mx-auto w-full max-w-[88rem] px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20"
         >
             <div role="region" aria-live="polite" className="overflow-hidden">
                 <div
                     className={`flex w-[200%] ${reducedMotion ? '' : 'transition-transform duration-500 ease-out'}`}
-                    style={{ transform: `translateX(${-active * 50}%)` }}
+                    style={{ transform: `translateX(${active * 50}%)` }}
                 >
                     {SLIDES.map(slide => (
                         <CommendationCard key={slide.id} slide={slide} />
@@ -171,7 +187,7 @@ export function CommendationPager() {
 
             <div
                 role="tablist"
-                aria-label="اختر توصية"
+                aria-label="اختر مقتطفًا"
                 className="mt-2 flex items-center justify-center gap-3"
             >
                 {SLIDES.map((slide, i) => (
@@ -180,7 +196,7 @@ export function CommendationPager() {
                         type="button"
                         role="tab"
                         aria-selected={active === i}
-                        aria-label={`الانتقال إلى ${i === 0 ? 'توصية الأكاديمية' : 'توصية المشرف العام'}`}
+                        aria-label={`الانتقال إلى ${i === 0 ? 'مقتطف الأكاديمية' : 'مقتطف المشرف العام'}`}
                         onClick={() => setActive(i)}
                         className={`h-3 rounded-full transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#48a942]/40 ${
                             active === i
